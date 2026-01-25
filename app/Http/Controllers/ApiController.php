@@ -37,10 +37,21 @@ class ApiController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
-    {
-        //
+   public function show(string $id)
+{
+    // Find the student by ID
+    $student = Student::find($id);
+
+    if (!$student) {
+        // Return 404 if not found
+        return response()->json([
+            'message' => 'Student not found'
+        ], 404);
     }
+
+    // Return the found student as JSON
+    return response()->json($student);
+}
 
     /**
      * Update the specified resource in storage.
@@ -55,6 +66,18 @@ class ApiController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+         $student = Student::find($id);
+
+    if (!$student) {
+        return response()->json([
+            'message' => 'Student not found'
+        ], 404);
+    }
+
+    $student->delete();
+
+    return response()->json([
+        'message' => 'Student deleted successfully'
+    ], 200);
     }
 }
