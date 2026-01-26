@@ -1,8 +1,9 @@
-<?php
+<?
 
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Sensor; // make sure this model exists
 
 class SensorController extends Controller
 {
@@ -13,10 +14,15 @@ class SensorController extends Controller
             'device' => 'required|string'
         ]);
 
-        // Example: save to database later
+        // Save to database
+        $sensor = Sensor::create([
+            'motion' => $request->motion,
+            'device' => $request->device
+        ]);
+
         return response()->json([
             'status' => 'success',
-            'motion' => $request->motion
+            'data' => $sensor
         ]);
     }
 }
