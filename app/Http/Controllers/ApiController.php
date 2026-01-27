@@ -80,4 +80,21 @@ class ApiController extends Controller
         'message' => 'Student deleted successfully'
     ], 200);
     }
+
+    public function deleteById(Request $request)
+{
+    $request->validate([
+        'student_id' => 'required|integer'
+    ]);
+
+    $student = Student::find($request->student_id);
+
+    if (!$student) {
+        return back()->with('message', 'Student not found');
+    }
+
+    $student->delete();
+
+    return back()->with('message', "Student ID {$request->student_id} deleted successfully!");
+}
 }
