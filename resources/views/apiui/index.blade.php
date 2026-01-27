@@ -29,13 +29,14 @@
 </form>
 
 <script>
+// update LED state display in browser every second
 setInterval(() => {
     fetch('/api/led/current')
         .then(res => res.text())
         .then(data => {
             document.getElementById('currentState').innerText = data;
         });
-}, 1000); // update every second
+}, 1000);
 </script>
 </body>
 </html>

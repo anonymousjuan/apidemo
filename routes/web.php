@@ -13,12 +13,13 @@ Route::get('/a', function () {
 
 Route::post('/students/delete', [ApiController::class, 'deleteById'])->name('students.delete');
 
-// LED control routes
+Route::get('/api/led/current', function () {
+    // Read from session (set by browser buttons)
+    return session('led_state', 'off'); // default off
+});
+
+// Browser buttons to set LED state
 Route::post('/api/led', function (\Illuminate\Http\Request $request) {
-    session(['led_state' => $request->state]);
+    session(['led_state' => $request->state]); // "on" or "off"
     return back();
 })->name('led.control');
-
-Route::get('/api/led/current', function () {
-    return session('led_state', 'off');
-});
