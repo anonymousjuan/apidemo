@@ -3,40 +3,117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delete Student</title>
+    <title>API Documentation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        code {
+            font-family: Consolas, monospace;
+            font-size: 14px;
+        }
+    </style>
 </head>
 <body>
-    <h2>Delete Student by ID</h2>
 
-    @if (session('message'))
-        <p>{{ session('message') }}</p>
-    @endif
+{{-- 
+<h2>Delete Student by ID</h2>
 
-    <form action="{{ route('students.delete') }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this student?')">
-        @csrf
-        <label for="student_id">Student ID:</label>
-        <input type="number" name="student_id" id="student_id" required>
-        <button type="submit">Delete</button>
-    </form>
-    <h2>ESP32 LED Control</h2>
+@if (session('message'))
+    <p>{{ session('message') }}</p>
+@endif
 
-<p>Current LED state: <span id="currentState">{{ session('led_state', 'off') }}</span></p>
-
-<form action="{{ route('led.control') }}" method="POST">
+<form action="{{ route('students.delete') }}" method="POST">
     @csrf
-    <button name="state" value="on" type="submit">Turn ON</button>
-    <button name="state" value="off" type="submit">Turn OFF</button>
+    <input type="number" name="student_id">
 </form>
+--}}
 
-<script>
-// update LED state display in browser every second
-setInterval(() => {
-    fetch('/api/led/current')
-        .then(res => res.text())
-        .then(data => {
-            document.getElementById('currentState').innerText = data;
-        });
-}, 1000);
-</script>
+<h2>End Points</h2>
+
+<h3>Routes</h3>
+<pre><code>
+Route::get('/a', function () {
+    return view('apiui.index');
+});
+
+Route::apiResource('/ipa', ApiController::class);
+</code></pre>
+
+<h3>API Controller</h3>
+<pre><code>
+public function index()
+{
+    $students = Student::all();
+    return response()->json($students);
+}
+
+/**
+ * Store a newly created resource in storage.
+ */
+public function store(Request $request)
+{
+    $student = Student::create([
+        'name'    => $request->name,
+        'section' => $request->section,
+        'year'    => $request->year,
+    ]);
+
+    return response()->json($student, 201);
+}
+
+/**
+ * Display the specified resource.
+ */
+public function show(string $id)
+{
+    $student = Student::find($id);
+
+    if (!$student) {
+        return response()->json([
+            'message' => 'Student not found'
+        ], 404);
+    }
+
+    return response()->json($student);
+}
+
+/**
+ * Update the specified resource in storage.
+ */
+public function update(Request $request, string $id)
+{
+    //
+}
+
+/**
+ * Remove the specified resource from storage.
+ */
+public function destroy(string $id)
+{
+    $student = Student::find($id);
+
+    if (!$student) {
+        return response()->json([
+            'message' => 'Student not found'
+        ], 404);
+    }
+
+    $student->delete();
+
+    return response()->json([
+        'message' => 'Student deleted successfully'
+    ], 200);
+}
+</code></pre>
+
 </body>
 </html>
